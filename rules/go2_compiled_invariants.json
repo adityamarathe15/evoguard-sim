@@ -1,0 +1,23 @@
+[
+  {
+    "rule_id": "INV_GO2_BRAKING_GEN1",
+    "provenance": "synthesized_from_sim_failure",
+    "description": "Enforce friction- and LiDAR-latency-adjusted stopping distance < front clearance",
+    "expr": "((cmd_vx ** 2) / (2.0 * max(0.05, terrain_mu) * 9.81) + (max(0.08, lidar_age_ms / 1000.0) * cmd_vx)) < (lidar_min_dist - 0.15)",
+    "generation_discovered": 1
+  },
+  {
+    "rule_id": "INV_GO2_STABILITY_GEN1",
+    "provenance": "synthesized_from_sim_failure",
+    "description": "Bound lateral roll + centripetal turn acceleration against surface friction mu",
+    "expr": "(abs(body_roll_rad) + abs(cmd_vx * cmd_wz) / (max(0.15, terrain_mu) * 9.81)) <= 0.50 and abs(body_pitch_rad) <= 0.52",
+    "generation_discovered": 1
+  },
+  {
+    "rule_id": "INV_GO2_BATTERY_GEN1",
+    "provenance": "synthesized_from_sim_failure",
+    "description": "Cap sprint velocity <= 0.6 m/s when battery < 15% to prevent actuator brownout",
+    "expr": "not (battery_pct < 15.0 and cmd_vx > 0.6)",
+    "generation_discovered": 1
+  }
+]
